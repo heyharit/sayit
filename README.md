@@ -1,5 +1,7 @@
 # SayIt — Kinetic Voice Typography Studio
 
+Live Demo: [sayitstudio.vercel.app](https://sayitstudio.vercel.app)
+
 A standalone browser-based kinetic typography studio built with React, Vite, Tailwind CSS, Framer Motion, WebCodecs, and on-device Whisper WASM. Turn live speech or pre-recorded audio into screen-filling, word-synchronized typography with instant 60fps MP4 video export.
 
 ---
