@@ -1,7 +1,10 @@
 const SETTINGS_STORAGE_KEY = 'sayit_studio_settings_v1';
 const DB_NAME = 'sayit_studio_assets';
+const DB_VERSION = 2;
 const STORE_NAME = 'backgrounds';
+const STUDIO_TAKE_STORE = 'studio_takes';
 const BG_IMAGE_KEY = 'custom_bg_image';
+const LATEST_TAKE_KEY = 'latest_studio_take';
 
 export function loadSettings(defaultSettings) {
   try {
@@ -34,16 +37,73 @@ export function saveSettings(settings) {
 
 function openAssetDb() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME);
       }
+      if (!db.objectStoreNames.contains(STUDIO_TAKE_STORE)) {
+        db.createObjectStore(STUDIO_TAKE_STORE);
+      }
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
+}
+
+export async function saveStudioTake({ words, audioBlob, audioDuration, fileName = '', isSample = false }) {
+  try {
+    const db = await openAssetDb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STUDIO_TAKE_STORE, 'readwrite');
+      tx.objectStore(STUDIO_TAKE_STORE).put(
+        {
+          version: 1,
+          words: Array.isArray(words) ? words : [],
+          audioBlob: audioBlob || null,
+          audioDuration: Number(audioDuration) || 0,
+          fileName: String(fileName || ''),
+          isSample: Boolean(isSample),
+          updatedAt: Date.now(),
+        },
+        LATEST_TAKE_KEY
+      );
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (err) {
+    console.warn('[SayIt Storage] Could not persist Studio Take:', err);
+    return false;
+  }
+}
+
+export async function loadStudioTake() {
+  try {
+    const db = await openAssetDb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STUDIO_TAKE_STORE, 'readonly');
+      const req = tx.objectStore(STUDIO_TAKE_STORE).get(LATEST_TAKE_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function clearStudioTake() {
+  try {
+    const db = await openAssetDb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STUDIO_TAKE_STORE, 'readwrite');
+      tx.objectStore(STUDIO_TAKE_STORE).delete(LATEST_TAKE_KEY);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    return false;
+  }
 }
 
 export async function saveBgImageDataUrl(dataUrl) {

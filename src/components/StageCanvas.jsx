@@ -205,6 +205,41 @@ export default function StageCanvas({
           <div className="sayit-grain absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay" />
         )}
 
+        {/* Preview-only Reels / TikTok / Shorts 9:16 Safe-Zone Guide (NEVER exported in MP4) */}
+        {settings.showSafeZone && !cleanCaptureActive && (
+          <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
+            <div className="relative h-full max-w-full aspect-[9/16]">
+              {/* Top UI bar zone (~11%): status/tabs/search */}
+              <div className="absolute top-0 left-0 right-0 h-[11%] bg-rose-500/12 border-b border-dashed border-rose-400/55 flex items-end justify-center pb-1">
+                <span className="text-[9px] font-mono tracking-wider uppercase text-rose-200/80 bg-black/50 px-1.5 py-0.5 rounded">
+                  Top UI Zone
+                </span>
+              </div>
+
+              {/* Right-side action rail (~16% width: like, comment, share, audio disc) */}
+              <div className="absolute right-0 top-[42%] bottom-[22%] w-[16%] bg-amber-400/10 border-l border-y border-dashed border-amber-300/55 flex items-center justify-center">
+                <span className="text-[8px] font-mono tracking-widest uppercase text-amber-200/80 -rotate-90 whitespace-nowrap bg-black/50 px-1.5 py-0.5 rounded">
+                  Icons
+                </span>
+              </div>
+
+              {/* Bottom caption / username / audio bar zone (~22%) */}
+              <div className="absolute bottom-0 left-0 right-0 h-[22%] bg-rose-500/12 border-t border-dashed border-rose-400/55 flex items-start justify-center pt-1.5">
+                <span className="text-[9px] font-mono tracking-wider uppercase text-rose-200/80 bg-black/50 px-1.5 py-0.5 rounded">
+                  Caption &amp; Controls Zone
+                </span>
+              </div>
+
+              {/* Inner Safe Area outline */}
+              <div className="absolute top-[11%] bottom-[22%] left-[5%] right-[16%] border border-emerald-400/50 rounded-sm">
+                <span className="absolute top-1.5 left-1.5 text-[8px] font-mono tracking-wider uppercase text-emerald-300/90 bg-black/55 px-1.5 py-0.5 rounded">
+                  9:16 Safe Area (Preview Only)
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Kinetic Typography Layer */}
         <div className="relative z-10 w-full h-full flex items-center justify-center px-[7%] py-[7%]">
           {words.length === 0 ? (

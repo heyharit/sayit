@@ -32,6 +32,7 @@ const TABS = [
 
 export default function SettingsDrawer({
   isOpen,
+  initialTab = 'typography',
   onClose,
   settings,
   onUpdate,
@@ -41,7 +42,7 @@ export default function SettingsDrawer({
   onSetBgImageUrl,
   onClearBgImage,
 }) {
-  const [activeTab, setActiveTab] = useState('typography');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [imageUrlInput, setImageUrlInput] = useState('');
   const [showDgKey, setShowDgKey] = useState(false);
   const [showGroqKey, setShowGroqKey] = useState(false);
@@ -820,6 +821,17 @@ export default function SettingsDrawer({
                       </button>
                     ))}
                   </div>
+                </div>
+
+                <div className="flex items-center justify-between py-1">
+                  <div>
+                    <div className="text-xs font-medium text-zinc-200">9:16 Safe-Zone Guide</div>
+                    <div className="text-[11px] text-zinc-500">Reels/TikTok/Shorts UI overlay (preview only, never exported)</div>
+                  </div>
+                  <ToggleSwitch
+                    checked={Boolean(settings.showSafeZone)}
+                    onChange={(v) => onUpdate({ showSafeZone: v })}
+                  />
                 </div>
 
                 <div className="flex items-center justify-between py-1">

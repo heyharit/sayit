@@ -25,8 +25,9 @@ export function paginateWords(words, maxPerPage) {
     current.push(words[i]);
     const isSentenceEnd = /[.!?…]$/.test(words[i].text);
     const shouldBreakEarly = isSentenceEnd && current.length >= Math.floor(cap * 0.6);
+    const isManualBreak = Boolean(words[i].breakAfter);
 
-    if (current.length >= cap || shouldBreakEarly) {
+    if (isManualBreak || current.length >= cap || shouldBreakEarly) {
       pages.push(current);
       current = [];
     }

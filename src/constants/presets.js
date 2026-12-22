@@ -257,7 +257,12 @@ export const DEFAULT_SETTINGS = {
   slamWordsPerBeat: 1, // 1, 2, or 3 words in Center Slam mode
   animationMode: 'pop', // 'pop' | 'snap' | 'blur' | 'slide'
   aspectFrame: 'full', // 'full' | '9:16' | '16:9'
+  showSafeZone: false, // preview-only Reels/TikTok/Shorts 9:16 safe-zone guide
   autoHideHud: true,
+
+  // Export Preferences (shared between Studio modal & bottom dock)
+  exportAspect: 'auto', // 'auto' | '9:16' | '16:9' | '1:1'
+  exportBgOverride: 'stage', // 'stage' | 'black' | 'chroma-green' | 'chroma-blue'
 
   // Speech & Accuracy
   liveEngine: 'browser', // 'browser' (Fast & Free Forever) | 'deepgram' (Fast PCM)
